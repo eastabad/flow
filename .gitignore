@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Virtualenv
+.venv/
+venv/
+
+# Logs & runtime data
+logs/
+backups/*.jsonl
+backups/*.tgz
+
+# Secrets
+.env
+
+# Node/yarn (if any)
+node_modules/
+
+

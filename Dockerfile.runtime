@@ -1,0 +1,34 @@
+FROM python:3.10-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Google Chrome (stable) and required libs for headless
+RUN apt-get update && apt-get install -y wget gnupg ca-certificates fonts-liberation tzdata \
+    libnss3 libasound2 libx11-6 libx11-xcb1 libxcomposite1 libxdamage1 libxrandr2 libgtk-3-0 \
+ && install -m 0755 -d /etc/apt/keyrings \
+ && wget -qO- https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor > /etc/apt/keyrings/google.gpg \
+ && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google.gpg] http://dl.google.com/linux/chrome/deb/ stable main" \
+    > /etc/apt/sources.list.d/google-chrome.list \
+ && apt-get update && apt-get install -y google-chrome-stable \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+
+RUN pip install -r requirements.txt
+
+ENV USE_SYSTEM_CHROME=1 \
+    CHROME_EXECUTABLE=/usr/bin/google-chrome \
+    HEADLESS=1 \
+    PYTHONPATH=src \
+    LOG_DIR=/app/logs \
+    UW_FORCE_HISTORIC=1 \
+    MIN_DTE_DAYS=1 \
+    UW_PRE_MIN=0 \
+    UW_FINAL_MIN=65
+
+CMD ["bash","-lc","mkdir -p logs && (python src/pipeline_watch_details_uw.py & python src/realtime_scorer.py) && wait"]
+
+

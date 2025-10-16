@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  flow:
+    build:
+      context: .
+      dockerfile: Dockerfile.runtime
+    container_name: flowalgo
+    env_file:
+      - .env
+    environment:
+      - USE_SYSTEM_CHROME=1
+      - CHROME_EXECUTABLE=/usr/bin/google-chrome
+      - HEADLESS=1
+      - UW_FORCE_HISTORIC=1
+      - MIN_DTE_DAYS=1
+      - UW_PRE_MIN=0
+      - UW_FINAL_MIN=65
+      - PYTHONPATH=src
+      - LOG_DIR=/app/logs
+    volumes:
+      - ./logs:/app/logs
+      - ./.env:/app/.env:ro
+    restart: unless-stopped
+
+

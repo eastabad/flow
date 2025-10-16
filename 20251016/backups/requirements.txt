@@ -1,0 +1,13 @@
+websockets==10.4
+python-dotenv==1.0.1
+pyppeteer==1.0.2
+arrow==1.3.0
+# For natural language SQL agent
+sqlalchemy>=2.0
+langchain
+langchain-community
+langchain-openai
+openai
+psycopg[binary]
+fastapi
+uvicorn

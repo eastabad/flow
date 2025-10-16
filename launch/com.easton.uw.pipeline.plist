@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.easton.uw.pipeline</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/easton/flowalgo-realtime-test/.venv/bin/python</string>
+    <string>/Users/easton/flowalgo-realtime-test/src/pipeline_watch_details_uw.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/easton/flowalgo-realtime-test</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PYTHONPATH</key>
+    <string>src</string>
+    <key>USE_SYSTEM_CHROME</key>
+    <string>1</string>
+    <key>HEADLESS</key>
+    <string>1</string>
+    <key>UW_FORCE_HISTORIC</key>
+    <string>1</string>
+    <key>UW_TEST_NO_FILTER</key>
+    <string>1</string>
+    <key>WATCH_DUMP_INITIAL</key>
+    <string>1</string>
+    <key>WATCH_WHITELIST_FILE</key>
+    <string>/Users/easton/flowalgo-realtime-test/data/whitelist.json</string>
+    <key>WATCH_INDEXES</key>
+    <string>SP500,NQ100</string>
+    <key>INDEX_DATA_DIR</key>
+    <string>/Users/easton/flowalgo-realtime-test/data</string>
+    <key>UW_PRE_MIN</key>
+    <string>0</string>
+    <key>PREFILTER_MIN_SCORE</key>
+    <string>0</string>
+    <key>USE_FILE_TAIL</key>
+    <string>1</string>
+    <key>LOG_DIR</key>
+    <string>/Users/easton/flowalgo-realtime-test/logs</string>
+    <key>CHEDDAR_REALTIME_URL</key>
+    <string>https://dash.cheddarflow.com/options-order-flow?professional_subscription=true</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/easton/flowalgo-realtime-test/logs/uw.pipeline.launchd.out</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/easton/flowalgo-realtime-test/logs/uw.pipeline.launchd.err</string>
+</dict>
+</plist>

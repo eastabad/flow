@@ -1,0 +1,20 @@
+{
+  "min_total_score": 65,
+  "require_direction_alignment": false,
+  "direction_bonus": 8,
+  "direction_penalty": 8,
+  "aggr": {
+    "enable": true,
+    "weight_volume": 0.6,
+    "weight_quote_changes": 0.4,
+    "strong_pct": 0.60,
+    "medium_pct": 0.40,
+    "bonus_strong": 6,
+    "bonus_medium": 3
+  },
+  "sweep": {
+    "enable": false,
+    "threshold_pct": 0.15,
+    "bonus": 3
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "min_total_score": 66,
+  "signal_levels": [
+    "strong",
+    "medium"
+  ],
+  "include_tags_any": [
+    "sweep",
+    "unusual",
+    "highly_unusual",
+    "opening",
+    "block"
+  ],
+  "exclude_tags_any": [],
+  "oi_ratio_levels": [
+    "strong",
+    "medium"
+  ],
+  "trend_levels": [
+    "strong",
+    "medium"
+  ],
+  "include_notes_contains": [],
+  "exclude_notes_contains": [],
+  "use_oi_change_filter": false,
+  "oi_change_min_abs": 0,
+  "oi_change_min_ratio": 0.0,
+  "oi_change_direction": "positive",
+  "oi_change_require_known": false,
+  "use_iv_co_move": false,
+  "iv_same_direction_required": true
+}

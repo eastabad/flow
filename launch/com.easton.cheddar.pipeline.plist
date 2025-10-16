@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.easton.cheddar.pipeline</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/Users/easton/flowalgo-realtime-test/.venv/bin/python</string>
+      <string>-u</string>
+      <string>/Users/easton/flowalgo-realtime-test/src/pipeline_watch_details.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/easton/flowalgo-realtime-test</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>PYTHONUNBUFFERED</key><string>1</string>
+      <key>WATCH</key><string>1</string>
+      <key>ALGO_MIN</key><string>50</string>
+      <key>IN_WEBHOOK</key><string>1</string>
+      <key>IN_WEBHOOK_PORT</key><string>9001</string>
+      <key>OUT_WEBHOOK_REALTIME</key><string>https://www.tdindicator.top/webhook/realtimeflow</string>
+      <key>OUT_WEBHOOK</key><string>https://www.tdindicator.top/webhook/flow</string>
+      <key>OUT_WEBHOOK_PANEL</key><string>https://www.tdindicator.top/webhook/stock</string>
+      <key>HEADLESS</key><string>1</string>
+      <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+      <key>CHROME_EXECUTABLE</key><string>/Users/easton/Library/Application Support/pyppeteer/local-chromium/1181205/chrome-mac/Chromium.app/Contents/MacOS/Chromium</string>
+      <key>PUPPETEER_EXECUTABLE_PATH</key><string>/Users/easton/Library/Application Support/pyppeteer/local-chromium/1181205/chrome-mac/Chromium.app/Contents/MacOS/Chromium</string>
+      <key>PYTHONPATH</key><string>/Users/easton/flowalgo-realtime-test/src</string>
+      <key>CHEDDAR_USER_DATA_DIR</key><string>/Users/easton/flowalgo-realtime-test/logs/chrome-profile-worker</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/easton/flowalgo-realtime-test/logs/cheddar.pipeline.launchd.out</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/easton/flowalgo-realtime-test/logs/cheddar.pipeline.launchd.err</string>
+  </dict>
+</plist>
